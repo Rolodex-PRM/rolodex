@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { Platform, Text } from 'react-native'
 
-type Name = 'home' | 'contacts' | 'plus' | 'more' | 'bell' | 'settings' | 'logout' | 'phone' | 'mail' | 'pin' | 'briefcase' | 'building' | 'gift' | 'interactions' | 'task' | 'sun' | 'moon' | 'link' | 'search' | 'calendar' | 'sparkle' | 'undo' | 'redo' | 'reset' | 'eye'
+type Name = 'home' | 'contacts' | 'plus' | 'more' | 'bell' | 'settings' | 'logout' | 'phone' | 'mail' | 'pin' | 'briefcase' | 'building' | 'gift' | 'interactions' | 'task' | 'sun' | 'moon' | 'link' | 'search' | 'calendar' | 'sparkle' | 'undo' | 'redo' | 'reset' | 'eye' | 'eyeOff'
 
 export function Icon({ name, color, size }: { name: Name; color: string; size: number }) {
   if (Platform.OS !== 'web') return <Text style={{ color, fontSize: size * 0.7, lineHeight: size }}>{fallback[name]}</Text>
@@ -45,6 +45,7 @@ const fallback: Record<Name, string> = {
   redo: '↻',
   reset: '⟳',
   eye: '◉',
+  eyeOff: '◌',
 }
 
 function paths(name: Name, color: string) {
@@ -92,5 +93,12 @@ function paths(name: Name, color: string) {
   if (name === 'redo') return [createElement('path', { key: 'u', d: 'm15 14 5-5-5-5' }), createElement('path', { key: 'p', d: 'M20 9H9.5a5.5 5.5 0 0 0 0 11H12' })]
   if (name === 'reset') return [createElement('path', { key: 'r', d: 'M20 12a8 8 0 1 1-2.3-5.7L20 8' }), createElement('path', { key: 'a', d: 'M20 3.5V8h-4.5' })]
   if (name === 'eye') return [createElement('path', { key: 'e', d: 'M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z' }), createElement('circle', { key: 'c', cx: 12, cy: 12, r: 2.6 })]
+  if (name === 'eyeOff') {
+    return [
+      createElement('path', { key: 'e', d: 'M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z' }),
+      createElement('circle', { key: 'c', cx: 12, cy: 12, r: 2.6 }),
+      createElement('path', { key: 's', d: 'M4 4l16 16' }),
+    ]
+  }
   return [0, 1, 2].map((dot) => createElement('circle', { key: dot, cx: 6 + dot * 6, cy: 12, r: 1.3, fill: color, stroke: 'none' }))
 }
