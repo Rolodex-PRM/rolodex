@@ -1,12 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
 import { Platform, Pressable, StyleSheet, Text, TextInput, View, type TextInputInstance, type TextInputProps, type ViewProps } from 'react-native'
 import { useAccent } from './accent'
+import { Icon } from './icons'
 import { font, theme } from './theme'
 
-export function Field({ label, hint, style, value, onChangeText, onFocus, ...props }: { label: string; hint?: string; style?: ViewProps['style'] } & TextInputProps) {
+export function Field({
+  label,
+  hint,
+  style,
+  value,
+  onChangeText,
+  onFocus,
+  secureTextEntry,
+  ...props
+}: { label: string; hint?: string; style?: ViewProps['style'] } & TextInputProps) {
   const input = useRef<TextInputInstance>(null)
   const valueRef = useRef(value)
   const onChangeRef = useRef(onChangeText)
+  const [revealed, setRevealed] = useState(false)
+  const revealable = secureTextEntry === true
   valueRef.current = value
   onChangeRef.current = onChangeText
 
@@ -37,22 +49,36 @@ export function Field({ label, hint, style, value, onChangeText, onFocus, ...pro
     <View style={[styles.field, style]}>
       <Text style={styles.label}>{label}</Text>
       {hint ? <Text style={styles.hint}>{hint}</Text> : null}
-      <TextInput
-        ref={input}
-        placeholderTextColor={theme.muted}
-        style={styles.input}
-        value={value}
-        onChangeText={onChangeText}
-        onFocus={(event) => {
-          if (Platform.OS === 'web') {
-            const node = input.current as unknown as HTMLInputElement | null
-            const next = node?.value ?? ''
-            if (next !== (valueRef.current ?? '')) onChangeText?.(next)
-          }
-          onFocus?.(event)
-        }}
-        {...props}
-      />
+      <View style={revealable ? styles.inputWrap : undefined}>
+        <TextInput
+          ref={input}
+          placeholderTextColor={theme.muted}
+          style={[styles.input, revealable && styles.inputWithToggle]}
+          value={value}
+          onChangeText={onChangeText}
+          secureTextEntry={revealable ? !revealed : secureTextEntry}
+          onFocus={(event) => {
+            if (Platform.OS === 'web') {
+              const node = input.current as unknown as HTMLInputElement | null
+              const next = node?.value ?? ''
+              if (next !== (valueRef.current ?? '')) onChangeText?.(next)
+            }
+            onFocus?.(event)
+          }}
+          {...props}
+        />
+        {revealable ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={revealed ? 'Hide password' : 'Show password'}
+            onPress={() => setRevealed((current) => !current)}
+            style={styles.reveal}
+            hitSlop={8}
+          >
+            <Icon name={revealed ? 'eyeOff' : 'eye'} color={theme.muted} size={18} />
+          </Pressable>
+        ) : null}
+      </View>
     </View>
   )
 }
@@ -229,6 +255,17 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: theme.text,
     fontFamily: font,
+  },
+  inputWrap: { position: 'relative', justifyContent: 'center' },
+  inputWithToggle: { paddingRight: 44 },
+  reveal: {
+    position: 'absolute',
+    right: 12,
+    top: 0,
+    bottom: 0,
+    width: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   button: { borderRadius: 12, paddingHorizontal: 16, paddingVertical: 12, alignItems: 'center' },
   danger: { backgroundColor: theme.danger },
