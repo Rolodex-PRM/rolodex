@@ -35,7 +35,8 @@
       "zod": "^4.6.7",
       "node-forge": "^1.4.3",
       "glob": "^14.0.2",
-      "minimatch": "^11.0.1"
+      "minimatch": "^11.0.1",
+      "cross-spawn": "^7.1.0"
     }
   }
 }
