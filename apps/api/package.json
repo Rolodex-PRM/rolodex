@@ -9,8 +9,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1175.0",
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@aws-sdk/client-s3": "^3.1194.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@nestjs/common": "^11.1.6",
     "@nestjs/core": "^11.1.6",
     "@nestjs/platform-express": "^11.1.6",
